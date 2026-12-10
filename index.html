@@ -56,11 +56,11 @@ footer .l{display:flex;gap:12px;align-items:center}footer img{width:48px;height:
 header:not(.s) .br,header:not(.s) nav a{color:#fff;text-shadow:0 1px 8px #0008}
 .vh{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#0a2f19;--vw:calc(100svh*.5625)}
 .vh video{position:absolute;display:block}
-#bgv{inset:-6%;width:112%;height:112%;object-fit:cover;filter:blur(26px) brightness(.85) saturate(1.25)}
-#hv{top:0;left:50%;height:100%;width:var(--vw);transform:translateX(-50%);object-fit:cover}
-.vh:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0008,#0000 30%,#0000 70%,#0008),linear-gradient(#0007,#0000 18%)}
+
+#hv{inset:0;width:100%;height:100%;object-fit:cover}
+.vh:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#000b,#0000 44%,#0000 56%,#000b),linear-gradient(#0008,#0000 16%)}
 .ov{position:absolute;inset:0;z-index:3;pointer-events:none}
-.c{position:absolute;top:50%;width:calc((100vw - var(--vw))/2 - 8vw);min-width:230px;color:#fff;text-shadow:0 2px 16px #000a;opacity:0;transition:opacity .7s,transform .7s}
+.c{position:absolute;top:50%;width:min(440px,36vw);min-width:260px;color:#fff;text-shadow:0 2px 16px #000a;opacity:0;transition:opacity .7s,transform .7s}
 .c.L{left:5vw;transform:translate(-30px,-50%)}.c.R{right:5vw;transform:translate(30px,-50%)}
 .c.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
 .c small{display:block;font:600 13px Poppins;color:#ffd75a;letter-spacing:.06em;margin-bottom:8px}
@@ -69,14 +69,13 @@ header:not(.s) .br,header:not(.s) nav a{color:#fff;text-shadow:0 1px 8px #0008}
 .pgb{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--y);z-index:4}
 .ctl{position:absolute;right:14px;bottom:18px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
 .cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:4;color:#fff;font-size:12px;opacity:.8;text-shadow:0 1px 6px #000}
-@media(max-width:860px),(max-aspect-ratio:1/1){#bgv{display:none}#hv{width:100%;left:0;transform:none}.vh:after{background:linear-gradient(#0006,#0000 20%,#0000 45%,#000d)}
+@media(max-width:860px),(max-aspect-ratio:1/1){.vh:after{background:linear-gradient(#0006,#0000 20%,#0000 45%,#000d)}
 .c,.c.L,.c.R{top:auto;bottom:62px;left:18px;right:18px;width:auto;min-width:0;transform:translateY(24px)}.c.on{transform:none}.c h1,.c h2{font-size:clamp(28px,8vw,38px)}.c p{font-size:15px;margin-bottom:16px}.cue{display:none}.ctl{bottom:12px}}
 @media(prefers-reduced-motion:reduce){.c{transition:none}}
 </style></head><body>
 <header id="hd"><a class="br" href="#top"><img data-logo alt="KPM logo"><span>KPM Private Limited</span></a><nav><a href="#top">Our story</a><a href="#products">Products</a><a href="#why">Why KPM</a><a href="#how">How we work</a></nav><a class="btn y" href="https://kpmprivatelimited.github.io/kpm-private-limited/">Order now</a></header>
 
-<section class="vh" id="top"><video id="bgv" src="kpm-farm.mp4" poster="kpm-farm-poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
-<video id="hv" src="kpm-farm.mp4" poster="kpm-farm-poster.jpg" muted playsinline preload="auto" aria-label="Animated story of a KPM coconut farm"></video>
+<section class="vh" id="top"><video id="hv" poster="kpm-farm-poster-1080p.jpg" muted playsinline preload="auto" aria-label="Animated story of a KPM coconut farm"></video>
 <div class="ov">
 <div class="c L" data-s="0" data-e="3.6"><h1>From our palms to your kitchen.</h1><p>Farm fresh coconuts, cold pressed coconut oil and premium copra from Uthangarai, Tamil Nadu. Honest prices, delivered to your door.</p><div class="row"><a class="btn y big" href="https://kpmprivatelimited.github.io/kpm-private-limited/">Order now</a></div></div>
 <div class="c R" data-s="3.6" data-e="5.4"><small>01 · GROWING</small><h2>Years of sun and rain.</h2><p>Our palms grow tall and strong in the soil of Uthangarai.</p></div>
@@ -103,22 +102,19 @@ var LOGO="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACcCAYAAAD4d6D7AAAB
 (function(){
 var $=function(i){return document.getElementById(i)};
 document.querySelectorAll('[data-logo]').forEach(function(e){e.src=LOGO});document.querySelectorAll('[data-im]').forEach(function(e){e.src=IM[e.dataset.im]});
-var hd=$('hd'),hv=$('hv'),bg=$('bgv'),ctl=$('ctl'),pg=$('pg'),cs=document.querySelectorAll('.c'),vh=$('top'),done=false,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-if(getComputedStyle(bg).display==='none'){bg.removeAttribute('src');bg.load()}
-function setIcon(){ctl.textContent=done?'↻':hv.paused?'▶':'⏸';ctl.setAttribute('aria-label',done?'Replay video':hv.paused?'Play video':'Pause video')}
-function play(){var p=hv.play();if(bg&&bg.getAttribute('src'))bg.play().catch(function(){});if(p&&p.catch)p.catch(setIcon)}
-ctl.onclick=function(){if(done){done=false;hv.currentTime=0;play()}else if(hv.paused)play();else{hv.pause();if(bg.getAttribute('src'))bg.pause()}setIcon()};
+var hd=$('hd'),hv=$('hv'),ctl=$('ctl'),pg=$('pg'),cs=document.querySelectorAll('.c'),vh=$('top'),done=false,user=false,cur='',rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var SRC={L:['kpm-farm-1080p.mp4','kpm-farm-poster-1080p.jpg'],V:['kpm-farm-vertical.mp4','kpm-farm-poster-vertical.jpg']};
+function setIcon(){ctl.textContent=done?'\u21bb':hv.paused?'\u25b6':'\u23f8';ctl.setAttribute('aria-label',done?'Replay video':hv.paused?'Play video':'Pause video')}
+function play(){var p=hv.play();if(p&&p.catch)p.catch(setIcon)}
+function pick(){var k=innerWidth>innerHeight?'L':'V';if(k===cur)return;var t=cur?hv.currentTime:0,was=!cur||!hv.paused;cur=k;hv.poster=SRC[k][1];hv.src=SRC[k][0];
+ if(t&&!done)hv.addEventListener('loadedmetadata',function(){hv.currentTime=t},{once:true});if(was&&!rm&&!done)play();setIcon()}
+ctl.onclick=function(){if(done){done=false;hv.currentTime=0;play()}else if(hv.paused){user=false;play()}else{user=true;hv.pause()}setIcon()};
 hv.addEventListener('ended',function(){done=true;setIcon()});hv.addEventListener('play',setIcon);hv.addEventListener('pause',setIcon);
-hv.loop=false;bg.loop=false;
 function tick(){var t=hv.currentTime,d=hv.duration||15;
  for(var i=0;i<cs.length;i++){var s=+cs[i].dataset.s,e=+cs[i].dataset.e,on=(done&&e>900)||(!done&&t>=s&&t<e);if(on!==cs[i].classList.contains('on'))cs[i].classList.toggle('on',on)}
- pg.style.width=(done?100:t/d*100)+'%';
- if(bg.getAttribute('src')&&Math.abs(bg.currentTime-t)>.5)bg.currentTime=t;
- requestAnimationFrame(tick)}
-tick();
-if(!rm)play();else setIcon();
+ pg.style.width=(done?100:t/d*100)+'%';requestAnimationFrame(tick)}
+pick();tick();addEventListener('resize',pick);
 function sc(){hd.className=scrollY>innerHeight*.7?'s':''}addEventListener('scroll',sc,{passive:true});sc();
-new IntersectionObserver(function(e){if(rm||done)return;if(e[0].isIntersecting){if(hv.paused&&!hv.dataset.m)play()}else hv.pause()},{threshold:.15}).observe(vh);
-ctl.addEventListener('click',function(){hv.dataset.m=hv.paused?'1':''});
+new IntersectionObserver(function(e){if(rm||done||user)return;e[0].isIntersecting?play():hv.pause()},{threshold:.15}).observe(vh);
 })();
 </script></body></html>
